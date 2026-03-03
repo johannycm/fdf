@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreaSalud — Programa Peso & Bienestar Integral</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --blue:#0145E2;
+  --blue-dark:#0136b5;
+  --blue-pale:#EBF0FD;
+  --black:#111114;
+  --gray:#6B7280;
+  --gray-light:#F5F6F8;
+  --border:#E5E7EB;
+  --white:#FFFFFF;
+}
+body{font-family:'Montserrat',sans-serif;color:var(--black);background:var(--white);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:99;
+  background:var(--white);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 52px;height:68px;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo img{height:38px;width:auto;object-fit:contain;}
+.nav-logo-text{font-size:12px;font-weight:700;color:var(--black);line-height:1.3;}
+.nav-logo-text span{display:block;font-size:10px;font-weight:500;color:var(--gray);letter-spacing:0.02em;}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-phone{font-size:12px;font-weight:600;color:var(--gray);text-decoration:none;transition:color 0.2s;}
+.nav-phone:hover{color:var(--blue);}
+.btn-nav{
+  background:var(--blue);color:white;border:none;
+  padding:10px 24px;font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;border-radius:2px;transition:background 0.2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-nav:hover{background:var(--blue-dark);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:90vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 0 60px;overflow:hidden;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1300px;margin:0 auto;padding:0 72px;width:100%;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(110deg, rgba(10,30,80,0.72) 0%, rgba(10,30,80,0.50) 50%, rgba(10,30,80,0.18) 100%),
+    url('https://creasalud.cl/wp-content/uploads/2026/03/11062b_ebed553b419a414fadd847af8f58f23fmv2_d_8660_5773_s_4_2-scaled.avif') center/cover no-repeat;
+}
+.hero-content{position:relative;z-index:2;max-width:640px;}
+.hero-eyebrow{
+  font-size:12px;font-weight:700;color:var(--blue);
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';width:32px;height:2px;background:var(--blue);}
+.hero-h1{
+  font-size:clamp(38px,5.5vw,74px);font-weight:800;
+  line-height:1.03;letter-spacing:-0.03em;color:white;margin-bottom:24px;
+}
+.hero-h1 em{font-style:normal;color:var(--blue);}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.58);line-height:1.75;margin-bottom:40px;max-width:520px;}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--blue);color:white;
+  padding:16px 36px;font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;transition:background 0.2s;
+}
+.btn-hero:hover{background:var(--blue-dark);}
+
+/* ── NOSOTROS ── */
+.nosotros-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  max-width:1200px;margin:0 auto;padding:72px 52px;
+  gap:72px;align-items:center;
+}
+.tag{
+  font-size:12px;font-weight:700;color:var(--blue);
+  letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.tag::before{content:'';width:22px;height:2px;background:var(--blue);}
+.h2{
+  font-size:clamp(26px,3vw,42px);font-weight:800;
+  line-height:1.1;letter-spacing:-0.025em;color:var(--black);margin-bottom:18px;
+}
+.h2 em{font-style:normal;color:var(--blue);}
+.body-p{font-size:16px;line-height:1.82;color:var(--gray);margin-bottom:16px;}
+.nosotros-img{
+  width:100%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;
+  position:relative;
+}
+.nosotros-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.nosotros-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(1,69,226,0.12) 0%, transparent 55%);
+  pointer-events:none;
+}
+
+/* ── SERVICIOS HEADER ── */
+.services-header{background:var(--blue-pale);padding:32px 0;border-top:3px solid var(--blue);}
+.services-header-inner{max-width:1300px;margin:0 auto;padding:0 72px;}
+.services-header h2{
+  font-size:clamp(20px,2.2vw,30px);font-weight:900;color:var(--black);letter-spacing:-0.01em;
+}
+.services-header h2 span{color:var(--blue);}
+
+/* ── SERVICIOS: alternados ── */
+/* ── SERVICIOS wrapper ── */
+.svc-wrap{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:3px;}
+.svc{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+.svc.reverse{direction:rtl;}
+.svc.reverse>*{direction:ltr;}
+.svc-text{
+  padding:64px 80px;display:flex;flex-direction:column;justify-content:center;
+  background:var(--white);
+}
+.svc.reverse .svc-text{
+  padding:64px 80px;
+}
+.svc.alt .svc-text{background:var(--gray-light);}
+.svc-num{
+  font-size:12px;font-weight:700;color:var(--blue);
+  letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px;opacity:0.65;
+}
+.svc-title{
+  font-size:clamp(22px,2.2vw,32px);font-weight:800;
+  color:var(--black);letter-spacing:-0.02em;margin-bottom:16px;line-height:1.15;
+}
+.svc-desc{font-size:15px;line-height:1.78;color:var(--gray);margin-bottom:20px;}
+.svc-feat{list-style:none;margin-bottom:24px;}
+.svc-feat li{
+  font-size:15px;color:var(--gray);padding:5px 0;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.svc-feat li::before{content:'✔';color:var(--blue);font-size:11px;flex-shrink:0;margin-top:4px;}
+.btn-svc{
+  display:inline-flex;align-items:center;gap:6px;
+  background:transparent;color:var(--blue);
+  border:1.5px solid var(--blue);
+  padding:12px 24px;font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;cursor:pointer;
+  transition:all 0.2s;align-self:flex-start;
+}
+.btn-svc:hover{background:var(--blue);color:white;}
+.svc-img{
+  width:100%;
+  aspect-ratio:16/9;
+  position:relative;overflow:hidden;
+}
+.svc-img img{
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+}
+.svc:hover .svc-img img{transform:none;}
+.svc-img::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(1,69,226,0.04);pointer-events:none;
+}
+
+/* gap between service rows - white space separator */
+.svc-gap{height:2px;background:var(--white);}
+.equipo{padding:64px 52px;background:var(--gray-light);}
+.equipo-header{max-width:1200px;margin:0 auto 40px;}
+.equipo-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:20px;max-width:1200px;margin:0 auto;
+}
+.eq-card{background:white;border-radius:4px;overflow:hidden;transition:box-shadow 0.25s;}
+.eq-card:hover{box-shadow:0 10px 40px rgba(1,69,226,0.13);}
+.eq-photo{width:100%;aspect-ratio:3/4;position:relative;overflow:hidden;background:#c8d8f0;}
+.eq-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 0.4s ease;}
+.eq-card:hover .eq-photo img{transform:none;}
+.eq-photo::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--blue);}
+.eq-body{padding:24px 24px 28px;}
+.eq-name{font-size:17px;font-weight:800;color:var(--black);margin-bottom:5px;letter-spacing:-0.01em;}
+.eq-role{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:10px;}
+.eq-bio{font-size:14px;color:var(--gray);line-height:1.68;}
+
+/* ── ENDOSCOPÍA ── */
+.endo{background:var(--black);padding:64px 52px;}
+.endo-inner{max-width:1200px;margin:0 auto;}
+.endo-eyebrow{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.endo-eyebrow::before{content:'';width:22px;height:2px;background:var(--blue);}
+.endo-h2{font-size:clamp(20px,2.2vw,32px);font-weight:900;color:white;letter-spacing:-0.02em;margin-bottom:40px;line-height:1.1;}
+.endo-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;}
+.endo-col-title{font-size:13px;font-weight:800;color:white;margin-bottom:12px;line-height:1.35;}
+.endo-col-text{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.82;}
+.endo-cta{margin-top:40px;}
+.btn-endo{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue);color:white;
+  padding:14px 30px;font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;transition:background 0.2s;
+}
+.btn-endo:hover{background:var(--blue-dark);}
+
+/* ── CTA BAND ── */
+.cta-band{
+  background:var(--blue);padding:56px 0;
+}
+.cta-band-inner{
+  max-width:1300px;margin:0 auto;padding:0 72px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;
+}
+.cta-band h2{font-size:clamp(20px,2.5vw,36px);font-weight:800;color:white;letter-spacing:-0.025em;line-height:1.12;margin-bottom:6px;}
+.cta-band p{font-size:16px;color:rgba(255,255,255,0.62);}
+.btn-white{
+  background:white;color:var(--blue);
+  padding:18px 42px;font-family:'Montserrat',sans-serif;
+  font-size:14px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;border:none;cursor:pointer;
+  white-space:nowrap;display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.2s;box-shadow:0 4px 24px rgba(0,0,0,0.15);
+}
+.btn-white:hover{background:var(--black);color:white;}
+
+/* ── CONTACTO BAR ── */
+.contact-bar{background:var(--white);padding:40px 52px;border-top:3px solid var(--blue);}
+.contact-bar-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  flex-wrap:wrap;gap:36px;
+  color:var(--black);
+}
+.cb-brand{}
+.cb-logo{height:36px;width:auto;margin-bottom:10px;}
+.cb-tagline{font-size:11px;font-weight:500;color:var(--gray);letter-spacing:0.04em;}
+.cb-items{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;}
+.cb-item-label{font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);margin-bottom:4px;}
+.cb-item-val{font-size:13px;font-weight:600;color:var(--black);text-decoration:none;display:block;line-height:1.5;transition:color 0.2s;}
+.cb-item-val:hover{color:var(--blue);}
+.cb-socials{display:flex;gap:8px;margin-top:4px;}
+.cb-soc{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 14px;border:1px solid var(--border);border-radius:20px;
+  font-size:11px;font-weight:700;color:var(--black);text-decoration:none;
+  transition:all 0.2s;
+}
+.cb-soc:hover{border-color:var(--blue);color:var(--blue);}
+.cb-copy{font-size:10px;color:var(--gray);margin-top:16px;letter-spacing:0.04em;}
+
+/* whatsapp float */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:100;
+  width:52px;height:52px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.45);
+  text-decoration:none;transition:transform 0.2s;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:28px;height:28px;fill:white;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  .hero{padding:0 0 44px;}
+  .hero-inner{padding:0 24px;}
+  .nosotros-wrap{grid-template-columns:1fr;padding:52px 20px;gap:36px;}
+  .services-header{padding:24px 0;}
+  .services-header-inner{padding:0 24px;}
+  .svc{grid-template-columns:1fr;}
+  .svc.reverse{direction:ltr;}
+  .svc-text{padding:40px 24px;}
+  .svc.reverse .svc-text{padding:40px 24px;}
+  .equipo{padding:52px 20px;}
+  .equipo-grid{grid-template-columns:1fr 1fr;}
+  .cta-band{padding:40px 0;}
+  .cta-band-inner{padding:0 20px;flex-direction:column;align-items:flex-start;}
+  .contact-bar{padding:36px 20px;}
+  .cb-items{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ WHATSAPP FLOTANTE ══ -->
+<a href="https://wa.me/56923826713" target="_blank" class="wa-float" title="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://creasalud.cl/wp-content/uploads/2025/07/logo.png" alt="CreaSalud logo">
+
+  </a>
+  <div class="nav-right">
+    <a href="tel:56229651114" class="nav-phone">+56 2 2965 1114 &nbsp;|&nbsp; +56 2 2965 1113</a>
+    <a href="#contacto" class="btn-nav">Agendar consulta →</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1 class="hero-h1">Transformamos vidas a<br>través de la <em>salud</em></h1>
+      <p class="hero-sub">Nuestro equipo multidisciplinario está comprometido con acompañarte en cada paso de tu proceso de bienestar integral.</p>
+      <a href="#contacto" class="btn-hero">Agendar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NOSOTROS ══ -->
+<section id="nosotros">
+  <div class="nosotros-wrap">
+    <div>
+      <div class="tag">Nosotros</div>
+      <h2 class="h2">Nuestro equipo multidisciplinario está comprometido con acompañarte en cada <em>paso</em></h2>
+      <p class="body-p">En CreaSalud trabajamos con un enfoque integral de la salud, combinando experiencia médica, tecnología moderna y un trato humano para ayudarte a transformar tu vida.</p>
+      <p class="body-p">Nos especializamos en el tratamiento de la obesidad, enfermedades metabólicas y digestivas, ofreciendo atención personalizada desde la primera consulta hasta tu recuperación total.</p>
+    </div>
+    <div class="nosotros-img">
+      <img src="https://creasalud.cl/wp-content/uploads/2026/03/Gemini_Generated_Image_gtapmgtapmgtapmg.png" alt="Nuestro equipo CreaSalud">
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICIOS HEADER ══ -->
+<div class="services-header" id="servicios">
+  <div class="services-header-inner">
+    <h2>Nuestros <span>Servicios</span></h2>
+  </div>
+</div>
+
+<!-- ══ SERVICIOS ══ -->
+<div class="svc-wrap">
+
+<!-- 01 Cirugía Bariátrica — texto izq, imagen der -->
+<div class="svc">
+  <div class="svc-text">
+    <div class="svc-num">01</div>
+    <div class="svc-title">Cirugía Bariátrica</div>
+    <p class="svc-desc">Soluciones quirúrgicas para la obesidad que mejoran tu salud y tu vida.</p>
+    <ul class="svc-feat">
+      <li>Manga gástrica</li>
+      <li>Bypass gástrico</li>
+      <li>Apoyo nutricional pre y post cirugía</li>
+    </ul>
+    <a href="#contacto" class="btn-svc">¿Tienes alguna pregunta? Contáctanos ahora</a>
+  </div>
+  <div class="svc-img">
+    <img src="https://creasalud.cl/wp-content/uploads/2026/03/ChatGPT-Image-12-ene-2026-09_44_34.avif" alt="Cirugía Bariátrica">
+  </div>
+</div>
+
+<div class="svc-gap"></div>
+
+<!-- 02 Endoscopía — imagen izq, texto der -->
+<div class="svc reverse alt">
+  <div class="svc-text">
+    <div class="svc-num">02</div>
+    <div class="svc-title">Endoscopía Bariátrica</div>
+    <p class="svc-desc">Fundamental para evaluar y planificar de manera segura tu procedimiento de pérdida de peso. Nos permite obtener imágenes precisas del sistema digestivo y asegurar el éxito de tu tratamiento.</p>
+    <a href="#contacto" class="btn-svc">¿Tienes alguna pregunta? Contáctanos ahora</a>
+  </div>
+  <div class="svc-img">
+    <img src="https://creasalud.cl/wp-content/uploads/2026/03/ChatGPT-Image-12-ene-2026-09_46_54.avif" alt="Endoscopía Bariátrica">
+  </div>
+</div>
+
+<div class="svc-gap"></div>
+
+<!-- 03 Control Diabetes — texto izq, imagen der -->
+<div class="svc">
+  <div class="svc-text">
+    <div class="svc-num">03</div>
+    <div class="svc-title">Control Diabetes</div>
+    <p class="svc-desc">Control y prevención con un enfoque integral.</p>
+    <ul class="svc-feat">
+      <li>Evaluación médica especializada</li>
+      <li>Plan de nutrición y medicación</li>
+      <li>Educación para pacientes</li>
+    </ul>
+    <a href="#contacto" class="btn-svc">¿Tienes alguna pregunta? Contáctanos ahora</a>
+  </div>
+  <div class="svc-img">
+    <img src="https://creasalud.cl/wp-content/uploads/2026/03/ChatGPT-Image-12-ene-2026-10_23_20.avif" alt="Control Diabetes">
+  </div>
+</div>
+
+<div class="svc-gap"></div>
+
+<!-- 04 Enfermedades Digestivas — imagen izq, texto der -->
+<div class="svc reverse alt">
+  <div class="svc-text">
+    <div class="svc-num">04</div>
+    <div class="svc-title">Enfermedades Digestivas</div>
+    <p class="svc-desc">Tratamos afecciones como reflujo, colitis, gastritis, entre otras.</p>
+    <ul class="svc-feat">
+      <li>Diagnóstico preciso</li>
+      <li>Tratamientos médicos y nutricionales</li>
+      <li>Seguimiento especializado</li>
+    </ul>
+    <a href="#contacto" class="btn-svc">¿Tienes alguna pregunta? Contáctanos ahora</a>
+  </div>
+  <div class="svc-img">
+    <img src="https://creasalud.cl/wp-content/uploads/2026/03/ChatGPT-Image-12-ene-2026-10_23_38.avif" alt="Enfermedades Digestivas">
+  </div>
+</div>
+
+<div class="svc-gap"></div>
+
+<!-- 05 Nutrición — texto izq, imagen der -->
+<div class="svc">
+  <div class="svc-text">
+    <div class="svc-num">05</div>
+    <div class="svc-title">Nutrición</div>
+    <p class="svc-desc">Diseñamos planes de nutrición personalizados para mejorar tu salud y acompañarte en cada etapa del tratamiento.</p>
+    <a href="#contacto" class="btn-svc">¿Tienes alguna pregunta? Contáctanos ahora</a>
+  </div>
+  <div class="svc-img">
+    <img src="https://creasalud.cl/wp-content/uploads/2026/03/ChatGPT-Image-12-ene-2026-10_23_41.avif" alt="Nutrición">
+  </div>
+</div>
+
+<div class="svc-gap"></div>
+
+<!-- 06 Balón Gástrico — imagen izq, texto der -->
+<div class="svc reverse alt">
+  <div class="svc-text">
+    <div class="svc-num">06</div>
+    <div class="svc-title">Balón Gástrico</div>
+    <p class="svc-desc">Procedimiento endoscópico, no quirúrgico y ambulatorio, que consiste en la instalación de un balón de silicona en el estómago para generar mayor sensación de saciedad y ayudar a reducir la ingesta de alimentos, siempre acompañado de seguimiento médico y nutricional.</p>
+    <a href="#contacto" class="btn-svc">¿Tienes alguna pregunta? Contáctanos ahora</a>
+  </div>
+  <div class="svc-img">
+    <img src="https://creasalud.cl/wp-content/uploads/2026/03/ChatGPT-Image-12-ene-2026-10_26_02.avif" alt="Balón Gástrico">
+  </div>
+</div>
+
+</div><!-- /svc-wrap -->
+
+<!-- ══ EQUIPO ══ -->
+<section id="equipo" class="equipo">
+  <div class="equipo-header">
+    <div class="tag">Nuestro equipo</div>
+    <h2 class="h2" style="max-width:600px;margin-bottom:6px;">Conoce a nuestro <em>equipo médico</em></h2>
+    <p class="body-p" style="max-width:700px;margin-bottom:0;">Comprometido con tu bienestar y con amplia experiencia en tratamientos bariátricos y metabólicos. Estamos aquí para acompañarte en cada paso de tu transformación.</p>
+  </div>
+  <div class="equipo-grid">
+
+    <!-- Dr. Miguel Ángel Alvarado -->
+    <div class="eq-card">
+      <div class="eq-photo">
+        <img src="https://static.wixstatic.com/media/bd52fd_f0211a2da9c64bd0bcf5e674a2d6c883~mv2.jpg/v1/fill/w_764,h_876,fp_0.47_0.27,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/bc29523c-b6c5-449c-9846-34d132ba0889.jpg" alt="Dr. Miguel Ángel Alvarado">
+      </div>
+      <div class="eq-body">
+        <div class="eq-name">Dr. Miguel Ángel Alvarado</div>
+        <div class="eq-role">Médico Cirujano Bariátrico</div>
+        <div class="eq-bio">Médico cirujano Universidad de Chile. Especialista en cirugía bariátrica y metabólica.</div>
+      </div>
+    </div>
+
+    <!-- Valentina Acosta -->
+    <div class="eq-card">
+      <div class="eq-photo">
+        <img src="https://creasalud.cl/wp-content/uploads/2026/02/IMG_8872-e1772041875561.avif" alt="Valentina Acosta - Nutricionista">
+      </div>
+      <div class="eq-body">
+        <div class="eq-name">Valentina Acosta</div>
+        <div class="eq-role">Nutricionista</div>
+        <div class="eq-bio">Especialista en nutrición clínica y planes personalizados para pacientes bariátricos, acompañamiento pre y post operatorio.</div>
+      </div>
+    </div>
+
+
+    <!-- Dra. Patricia Rodríguez -->
+    <div class="eq-card">
+      <div class="eq-photo">
+        <img src="https://creasalud.cl/wp-content/uploads/2026/03/IMG_7295-1-scaled.jpg" alt="Dra. Patricia Rodríguez - Médico General">
+      </div>
+      <div class="eq-body">
+        <div class="eq-name">Dra. Patricia Rodríguez</div>
+        <div class="eq-role">Médico General</div>
+        <div class="eq-bio">Médico general con enfoque en atención integral del paciente, acompañamiento en el proceso de tratamiento bariátrico y metabólico.</div>
+      </div>
+    </div>
+
+    <!-- CTA card -->
+    <div class="eq-card" style="background:var(--blue);display:flex;flex-direction:column;justify-content:center;padding:40px 30px;">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px;">¿Tienes alguna pregunta?</div>
+      <div style="font-size:22px;font-weight:900;color:white;line-height:1.15;margin-bottom:14px;letter-spacing:-0.02em;">Contáctanos<br>ahora</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.58);line-height:1.7;margin-bottom:28px;">Agenda una valoración y te orientamos sobre el mejor tratamiento para ti.</p>
+      <a href="#contacto" style="display:inline-flex;align-items:center;gap:6px;background:white;color:var(--blue);padding:12px 24px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;border-radius:2px;align-self:flex-start;transition:all 0.2s;">Agendar →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ CTA BAND ══ -->
+<div class="cta-band">
+  <div class="cta-band-inner">
+    <div>
+      <h2>Transforma tu vida.<br>Agenda tu consulta hoy.</h2>
+      <p>Nuestro equipo está listo para acompañarte desde el primer paso hacia tu bienestar.</p>
+    </div>
+    <a href="#contacto" class="btn-white">Agendar ahora →</a>
+  </div>
+</div>
+
+<!-- ══ CONTACTO / PIE ══ -->
+<div class="contact-bar" id="contacto">
+  <div class="contact-bar-inner">
+
+    <div class="cb-brand">
+      <img src="https://creasalud.cl/wp-content/uploads/2025/07/logo.png" alt="CreaSalud" class="cb-logo">
+      <div class="cb-tagline">Programa Peso & Bienestar Integral · Providencia, Santiago</div>
+      <div class="cb-copy">© 2024 CreaSalud. Todos los derechos reservados.</div>
+    </div>
+
+    <div class="cb-items">
+      <div>
+        <div class="cb-item-label">WhatsApp</div>
+        <a href="https://wa.me/56923826713" class="cb-item-val">+569 2382 6713</a>
+      </div>
+      <div>
+        <div class="cb-item-label">Teléfono fijo</div>
+        <a href="tel:56229651114" class="cb-item-val">+56 2 2965 1114</a>
+        <a href="tel:56229651113" class="cb-item-val">+56 2 2965 1113</a>
+      </div>
+      <div>
+        <div class="cb-item-label">Dirección</div>
+        <a href="https://maps.google.com/?q=Av.+Providencia+1208,+Providencia,+Santiago" target="_blank" class="cb-item-val">Av. Providencia 1208<br>Providencia, Santiago<br><span style="font-size:11px;font-weight:500;color:var(--blue);letter-spacing:0.02em;">Ver en mapa →</span></a>
+      </div>
+      <div>
+        <div class="cb-item-label">Redes sociales</div>
+        <div class="cb-socials">
+          <a href="https://www.instagram.com/creasaludcl" target="_blank" class="cb-soc">@creasaludcl</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
